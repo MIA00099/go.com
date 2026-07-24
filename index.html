@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFurniture | Luxury Furniture & Interiors</title>
+    <meta name="description" content="SmartFurniture offers premium furniture, interiors, custom joinery, wardrobes, kitchens, sofas, and dining sets in Rwanda. Order or inquire by WhatsApp.">
+    <meta property="og:title" content="SmartFurniture | Luxury Furniture & Interiors">
+    <meta property="og:description" content="Premium furniture, interiors, custom joinery, wardrobes, kitchens, sofas, and dining sets in Rwanda.">
+    <meta property="og:image" content="assets/logo.svg">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #1C1917;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal-zoom {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.is-visible,
+        .reveal-zoom.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+
+        .fade-in-load {
+            animation: fadeUpLoad 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeUpLoad {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.04);
+        }
+
+        .editorial-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .group:hover .editorial-overlay {
+            opacity: 1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D3D1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A8A29E;
+        }
+
+        .brand-logo {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            background: #fff;
+            border: 1px solid #e7e5e4;
+        }
+
+        .product-card {
+            cursor: pointer;
+        }
+
+        .product-card .product-quick-actions {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        .product-card:hover .product-quick-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-open {
+            overflow: hidden;
+        }
+
+        .feature-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: rgba(28, 25, 23, .72);
+        }
+
+        .feature-modal.is-open {
+            display: flex;
+        }
+
+        .product-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,.45);
+            background: rgba(28,25,23,.78);
+            color: #fff;
+            padding: 10px 13px;
+            font-size: 11px;
+            line-height: 1;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-action-btn:hover {
+            background: #fff;
+            color: #1c1917;
+        }
+
+        .admin-floating-btn {
+            position: fixed;
+            left: 28px;
+            bottom: 28px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #1c1917;
+            background: #fff;
+            color: #1c1917;
+            padding: 13px 18px;
+            font-size: 11px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            box-shadow: 0 18px 40px rgba(28,25,23,.16);
+        }
+
+        .admin-floating-btn:hover {
+            background: #1c1917;
+            color: #fff;
+        }
+
+        .mobile-bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 70;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            border-top: 1px solid #e7e5e4;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(16px);
+            padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+            box-shadow: 0 -12px 28px rgba(28,25,23,.12);
+        }
+
+        .mobile-bottom-nav button,
+        .mobile-bottom-nav a {
+            min-height: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #57534e;
+            font-size: 10px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .mobile-bottom-nav i {
+            font-size: 18px;
+        }
+
+        .mobile-bottom-nav button:hover,
+        .mobile-bottom-nav a:hover {
+            color: #1c1917;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 78px;
+            }
+
+            .mobile-bottom-nav {
+                display: grid;
+            }
+
+            .desktop-floating-whatsapp {
+                display: none !important;
+            }
+
+            .admin-floating-btn {
+                display: none;
+            }
+
+            .product-card .product-quick-actions {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-bottom-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-stone-800 selection:text-white">
+
+    <!-- Minimalist Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex items-center gap-4">
+                    <div class="w-[54px] h-[54px] bg-stone-900 text-white flex items-center justify-center font-serif text-xs font-semibold tracking-widest flex-shrink-0">SMARTFURNITURE</div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-serif text-2xl md:text-3xl font-semibold tracking-widest text-stone-900 leading-none">SMARTFURNITURE</span>
+                        <span class="text-[0.65rem] uppercase tracking-[0.3em] text-stone-500 mt-1 font-medium">Furniture</span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-10 text-xs uppercase tracking-widest font-medium text-stone-500">
+                    <a href="#home" class="nav-link hover:text-stone-900 transition-colors">Home</a>
+                    <a href="#about" class="nav-link hover:text-stone-900 transition-colors">Studio</a>
+                    <a href="#collection" class="nav-link hover:text-stone-900 transition-colors">Collections</a>
+                    <a href="#process" class="nav-link hover:text-stone-900 transition-colors">Process</a>
+                    <a href="#expertise" class="nav-link hover:text-stone-900 transition-colors">Expertise</a>
+                    <a href="#contact" class="border border-stone-900 text-stone-900 px-6 py-3 hover:bg-stone-900 hover:text-white transition-all duration-300">Book a Consultation</a>
+                </div>
+                <div class="lg:hidden text-stone-900">
+                    <button id="menu-open-btn" onclick="openMobileMenu()" aria-label="Open menu"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Full-Screen Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[100] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out lg:hidden">
+        <div class="flex justify-between items-center px-6 h-24 border-b border-stone-200">
+            <div class="flex flex-col justify-center">
+                <span class="font-serif text-3xl font-semibold tracking-widest text-stone-900 leading-none">SMARTFURNITURE</span>
+                <span class="text-[0.65rem] uppercase tracking-[0.3em] text-stone-500 mt-1 font-medium">Furniture</span>
+            </div>
+            <button onclick="closeMobileMenu()" aria-label="Close menu"><i class="fas fa-times text-2xl text-stone-900"></i></button>
+        </div>
+        <nav class="flex flex-col flex-1 justify-center px-8 space-y-2">
+            <a href="#home" onclick="closeMobileMenu()" class="text-4xl font-serif text-stone-900 py-4 border-b border-stone-100 hover:text-stone-600 transition-colors">Home</a>
+            <a href="#about" onclick="closeMobileMenu()" class="text-4xl font-serif text-stone-900 py-4 border-b border-stone-100 hover:text-stone-600 transition-colors">Studio</a>
+            <a href="#collection" onclick="closeMobileMenu()" class="text-4xl font-serif text-stone-900 py-4 border-b border-stone-100 hover:text-stone-600 transition-colors">Collections</a>
+            <a href="#process" onclick="closeMobileMenu()" class="text-4xl font-serif text-stone-900 py-4 border-b border-stone-100 hover:text-stone-600 transition-colors">Process</a>
+            <a href="#expertise" onclick="closeMobileMenu()" class="text-4xl font-serif text-stone-900 py-4 border-b border-stone-100 hover:text-stone-600 transition-colors">Expertise</a>
+        </nav>
+        <div class="px-8 pb-12">
+            <a href="#contact" onclick="closeMobileMenu()" class="block bg-stone-900 text-white text-center text-sm uppercase tracking-widest font-medium py-5 hover:bg-stone-700 transition-colors">Book a Consultation</a>
+            <div class="flex justify-center space-x-8 mt-8">
+                <a href="https://wa.me/250790777842" target="_blank" class="text-stone-400 hover:text-[#25D366] transition-colors text-lg" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cinematic Hero Section -->
+    <header id="home" class="relative h-[85vh] w-full flex items-center justify-center overflow-hidden bg-stone-900">
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <source src="assets/d_c_f_d_b_b_e_b_eb_f_d_mp_.mp4" type="video/mp4">
+            <img src="assets/27.jpg" alt="SmartFurniture interiors" class="w-full h-full object-cover">
+        </video>
+        
+        <div class="relative z-10 text-center px-4">
+            <p class="text-white/80 uppercase tracking-[0.3em] text-sm mb-6 font-light fade-in-load delay-100">Rwanda</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-6 tracking-tight fade-in-load delay-200">
+                Curated Spaces.<br>
+                <span class="italic font-light">Timeless Design.</span>
+            </h1>
+            <p class="text-white/90 font-light text-lg max-w-xl mx-auto mb-10 fade-in-load delay-300">
+                Bespoke furniture and high-end interior installations crafted with uncompromising precision.
+            </p>
+            <a href="#collection" class="inline-block border border-white/50 text-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-white hover:text-stone-900 transition-all duration-500 fade-in-load delay-400">
+                Discover Our Work
+            </a>
+        </div>
+    </header>
+
+    <!-- Social Proof Strip -->
+    <div class="bg-white border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-3 divide-x divide-stone-100 py-8">
+                <div class="text-center px-6 reveal-up">
+                    <div class="font-serif text-3xl text-stone-900">200+</div>
+                    <div class="text-[0.65rem] uppercase tracking-[0.25em] text-stone-500 mt-1 font-medium">Completed Projects</div>
+                </div>
+                <div class="text-center px-6 reveal-up delay-100">
+                    <div class="font-serif text-3xl text-stone-900">8 yrs</div>
+                    <div class="text-[0.65rem] uppercase tracking-[0.25em] text-stone-500 mt-1 font-medium">of Craftsmanship</div>
+                </div>
+                <div class="text-center px-6 reveal-up delay-200">
+                    <div class="font-serif text-3xl text-stone-900">Rwanda</div>
+                    <div class="text-[0.65rem] uppercase tracking-[0.25em] text-stone-500 mt-1 font-medium">& East Africa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editorial About Section -->
+    <section id="about" class="py-24 md:py-32 bg-[#FAFAFA]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Column -->
+                <div class="relative reveal-zoom">
+                    <div class="bg-stone-200 h-[520px] img-hover-zoom">
+                        <img src="assets/27.jpg" alt="SmartFurniture workshop" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-6 -right-0 lg:-right-6 bg-stone-900 text-white px-8 py-5">
+                        <div class="text-[0.6rem] uppercase tracking-[0.3em] text-stone-400 mb-1">Est.</div>
+                        <div class="font-serif text-2xl">Rwanda</div>
+                    </div>
+                </div>
+                <!-- Text Column -->
+                <div class="pt-8 lg:pt-0">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-stone-500 mb-6 font-medium reveal-up">The Studio</h2>
+                    <h3 class="text-3xl md:text-4xl font-serif text-stone-900 leading-tight mb-8 reveal-up delay-100">
+                        We believe your environment should be a flawless reflection of your lifestyle.
+                    </h3>
+                    <p class="text-stone-600 font-light leading-relaxed text-lg reveal-up delay-200">
+                        SmartFurniture is synonymous with luxury, craftsmanship, and modern furniture solutions. From custom-built wardrobes to meticulously crafted dining sets and state-of-the-art kitchen installations, our artisans use quality materials to transform ordinary houses into extraordinary, functional works of art.
+                    </p>
+                    <div class="mt-10 pt-8 border-t border-stone-200 reveal-up delay-300">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+                                <i class="fas fa-user text-stone-400 text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="font-serif text-stone-900 text-lg">The Onyeke Team</div>
+                                <div class="text-xs uppercase tracking-[0.2em] text-stone-500 font-medium mt-0.5">Founders & Master Craftsmen</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 reveal-up delay-400">
+                        <a href="#contact" class="inline-block text-xs uppercase tracking-widest font-medium text-stone-900 border-b border-stone-900 pb-1 hover:text-stone-600 hover:border-stone-600 transition-colors">Begin your project →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Sections -->
+    <section id="collection" class="py-16">
+        
+        <!-- Section Header Template -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-12 reveal-up">
+            <div class="w-full h-px bg-stone-300 mb-8"></div>
+            <div class="flex flex-col md:flex-row justify-between items-baseline mb-10">
+                <h2 class="text-4xl font-serif text-stone-900">Collections</h2>
+                <p class="text-stone-500 uppercase tracking-widest text-xs mt-4 md:mt-0 font-medium">A selection of our latest works</p>
+            </div>
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-3" id="collection-filters">
+                <button onclick="filterCollection('all', this)" class="filter-btn active-filter text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-900 bg-stone-900 text-white transition-all duration-300">All</button>
+                <button onclick="filterCollection('sofas', this)" class="filter-btn text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-300 text-stone-600 hover:border-stone-900 hover:text-stone-900 transition-all duration-300">Sofas & Seating</button>
+                <button onclick="filterCollection('media', this)" class="filter-btn text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-300 text-stone-600 hover:border-stone-900 hover:text-stone-900 transition-all duration-300">Media & Joinery</button>
+                <button onclick="filterCollection('wardrobes', this)" class="filter-btn text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-300 text-stone-600 hover:border-stone-900 hover:text-stone-900 transition-all duration-300">Wardrobes</button>
+                <button onclick="filterCollection('dining', this)" class="filter-btn text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-300 text-stone-600 hover:border-stone-900 hover:text-stone-900 transition-all duration-300">Dining</button>
+                <button onclick="filterCollection('kitchens', this)" class="filter-btn text-xs uppercase tracking-widest font-medium px-5 py-2.5 border border-stone-300 text-stone-600 hover:border-stone-900 hover:text-stone-900 transition-all duration-300">Kitchens</button>
+            </div>
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                <label class="relative block">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    <input id="product-search" type="search" placeholder="Search sofas, wardrobes, kitchens..." oninput="handleProductSearch(this.value)" class="w-full border border-stone-300 bg-white py-4 pl-12 pr-4 text-sm text-stone-900 placeholder-stone-400 focus:border-stone-900 focus:outline-none transition-colors">
+                </label>
+                <div id="product-result-count" class="text-xs uppercase tracking-[0.2em] text-stone-500 font-medium md:text-right">Loading products...</div>
+            </div>
+        </div>
+
+        <!-- 1. SOFAS -->
+        <div id="sofas" data-category="sofas" class="collection-group max-w-7xl mx-auto px-6 lg:px-12 mb-32 pt-16 -mt-16">
+            <h3 class="text-2xl font-serif text-stone-800 mb-10 italic reveal-up">01. Sofas & Modern Seating</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards -->
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom">
+                    <img src="assets/2.jpg" alt="Curved Bouclé Sofa" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Seating</span>
+                        <h4 class="text-white font-serif text-2xl">Bouclé Curves</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/13.jpg" alt="Cream Leather Sofa" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Leather</span>
+                        <h4 class="text-white font-serif text-2xl">Cream Signature</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-200">
+                    <img src="assets/9.jpg" alt="Black Leather Sofa" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Leather</span>
+                        <h4 class="text-white font-serif text-2xl">Midnight Black</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom">
+                    <img src="assets/14.jpg" alt="Brown Leather Sofa" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/16.jpg" alt="Terracotta Accent Sofas" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-200">
+                    <img src="assets/18.jpg" alt="Light Grey Fabric Sofa" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom">
+                    <img src="assets/7.jpg" alt="Beige Fabric Sofa" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/17.jpg" alt="Tan Fabric Sofa Set" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-200">
+                    <img src="assets/19.jpg" alt="Cream Recliner Sofa" class="w-full h-full object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TV STANDS & CONSOLES -->
+        <div id="tv-stands" data-category="media" class="collection-group max-w-7xl mx-auto px-6 lg:px-12 mb-32 pt-16 -mt-16">
+            <h3 class="text-2xl font-serif text-stone-800 mb-10 italic reveal-up">02. Media Walls & Consoles</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom">
+                    <img src="assets/24.jpg" alt="Illuminated Wood TV Stand" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Installation</span>
+                        <h4 class="text-white font-serif text-3xl">Illuminated Slats</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/25.jpg" alt="Symmetrical TV Unit" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Installation</span>
+                        <h4 class="text-white font-serif text-3xl">Symmetrical Display</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom">
+                    <img src="assets/26.jpg" alt="Floating Wood TV Panel" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/4.jpg" alt="Slatted TV Panel" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom">
+                    <img src="assets/6.jpg" alt="Under Stairs TV Stand" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/18.png" alt="Entryway Console with Mirror" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Entryway</span>
+                        <h4 class="text-white font-serif text-3xl">Fluted Console</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. WARDROBES -->
+        <div id="wardrobes" data-category="wardrobes" class="collection-group max-w-7xl mx-auto px-6 lg:px-12 mb-32 pt-16 -mt-16">
+            <h3 class="text-2xl font-serif text-stone-800 mb-10 italic reveal-up">03. Custom Wardrobes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="group relative bg-stone-200 h-[600px] img-hover-zoom reveal-zoom">
+                    <img src="assets/32.jpg" alt="Open Light Wood Wardrobe" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-10">
+                        <h4 class="text-white font-serif text-3xl">Oak Walk-in System</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[600px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/33.jpg" alt="Closed Dark Wood Wardrobe" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-10">
+                        <h4 class="text-white font-serif text-3xl">Dark Wood Organization</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom">
+                    <img src="assets/3.jpg" alt="Wall-to-Wall Closet" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/31.jpg" alt="Wardrobe Interior Details" class="w-full h-full object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DINING -->
+        <div id="dining" data-category="dining" class="collection-group max-w-7xl mx-auto px-6 lg:px-12 mb-32 pt-16 -mt-16">
+            <h3 class="text-2xl font-serif text-stone-800 mb-10 italic reveal-up">04. Dining Experiences</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative bg-stone-200 h-[500px] lg:col-span-2 img-hover-zoom reveal-zoom">
+                    <img src="assets/5.jpg" alt="Marble Dining Table" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Dining</span>
+                        <h4 class="text-white font-serif text-3xl">Oval Marble & Silhouette</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[500px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/6.jpg" alt="Marble Dining Details" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom">
+                    <img src="assets/12.jpg" alt="Solid Wood Dining Set" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <h4 class="text-white font-serif text-2xl">Solid Teak Craft</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/10.jpg" alt="Wood Dining Setup" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-200">
+                    <img src="assets/11.jpg" alt="Dining Table Chairs" class="w-full h-full object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. KITCHENS -->
+        <div id="kitchens" data-category="kitchens" class="collection-group max-w-7xl mx-auto px-6 lg:px-12 mb-20 pt-16 -mt-16">
+            <h3 class="text-2xl font-serif text-stone-800 mb-10 italic reveal-up">05. Fitted Kitchens</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative bg-stone-200 h-[550px] lg:col-span-2 img-hover-zoom reveal-zoom">
+                    <img src="assets/27.jpg" alt="Modern Kitchen with LED" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-10">
+                        <span class="text-white/70 uppercase tracking-widest text-xs mb-2">Installations</span>
+                        <h4 class="text-white font-serif text-4xl">High-Gloss Modernity</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[550px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/28.jpg" alt="Dark Grey Fitted Kitchen" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <h4 class="text-white font-serif text-2xl">Matte Slate Grey</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom">
+                    <img src="assets/30.jpg" alt="Walnut Modern Kitchen" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                        <h4 class="text-white font-serif text-2xl">Premium Walnut</h4>
+                    </div>
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-100">
+                    <img src="assets/29.jpg" alt="Light Wood Kitchen" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom delay-200">
+                    <img src="assets/15.jpg" alt="Black and White Contrast Kitchen" class="w-full h-full object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process Section (NEW) -->
+    <section id="process" class="py-24 md:py-32 bg-[#FAFAFA]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="max-w-3xl mx-auto text-center mb-20">
+                <h2 class="text-xs uppercase tracking-[0.3em] text-stone-500 mb-6 font-medium reveal-up">How We Work</h2>
+                <h3 class="text-3xl md:text-5xl font-serif text-stone-900 leading-tight reveal-up delay-100">From Brief to Beautiful</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0">
+                <!-- Step 01 -->
+                <div class="relative border-t border-stone-300 pt-10 px-2 lg:pr-10 reveal-up">
+                    <div class="font-serif text-5xl text-stone-200 font-semibold leading-none mb-6">01</div>
+                    <h4 class="font-serif text-xl text-stone-900 mb-3">Discovery Consultation</h4>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">We visit your space, listen to your vision, and understand your lifestyle — no obligation required.</p>
+                    <div class="hidden lg:block absolute right-0 top-1/2 w-px h-16 bg-stone-200 -translate-y-1/2"></div>
+                </div>
+                <!-- Step 02 -->
+                <div class="relative border-t border-stone-300 pt-10 px-2 lg:px-10 reveal-up delay-100">
+                    <div class="font-serif text-5xl text-stone-200 font-semibold leading-none mb-6">02</div>
+                    <h4 class="font-serif text-xl text-stone-900 mb-3">Design & Material Selection</h4>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">3D renders, mood boards, and curated material samples are presented to you for approval.</p>
+                    <div class="hidden lg:block absolute right-0 top-1/2 w-px h-16 bg-stone-200 -translate-y-1/2"></div>
+                </div>
+                <!-- Step 03 -->
+                <div class="relative border-t border-stone-300 pt-10 px-2 lg:px-10 reveal-up delay-200">
+                    <div class="font-serif text-5xl text-stone-200 font-semibold leading-none mb-6">03</div>
+                    <h4 class="font-serif text-xl text-stone-900 mb-3">Bespoke Manufacturing</h4>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Hand-crafted by our workshop team with regular progress updates throughout the build.</p>
+                    <div class="hidden lg:block absolute right-0 top-1/2 w-px h-16 bg-stone-200 -translate-y-1/2"></div>
+                </div>
+                <!-- Step 04 -->
+                <div class="relative border-t border-stone-300 pt-10 px-2 lg:pl-10 reveal-up delay-300">
+                    <div class="font-serif text-5xl text-stone-200 font-semibold leading-none mb-6">04</div>
+                    <h4 class="font-serif text-xl text-stone-900 mb-3">Installation & Reveal</h4>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">White-glove delivery, professional installation, and a final walkthrough together.</p>
+                </div>
+            </div>
+            <div class="text-center mt-16 reveal-up delay-400">
+                <a href="#contact" class="inline-block border border-stone-900 text-stone-900 px-10 py-4 text-xs uppercase tracking-widest hover:bg-stone-900 hover:text-white transition-all duration-300">Start Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimalist Expertise Section -->
+    <section id="expertise" class="py-24 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <h2 class="text-xs uppercase tracking-[0.3em] text-stone-400 mb-16 font-medium text-center reveal-up">Core Competencies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-stone-800 pt-12">
+                <div class="reveal-up group">
+                    <a href="#sofas" class="block">
+                        <div class="h-52 bg-stone-800 img-hover-zoom mb-6 overflow-hidden">
+                            <img src="assets/2.jpg" alt="Upholstery & Seating" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity duration-500" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-serif mb-4">Upholstery & Seating</h3>
+                        <p class="text-stone-400 font-light text-sm leading-relaxed">Handcrafted leather and fine fabric sofas designed with precision for unmatched ergonomics and aesthetic appeal.</p>
+                        <span class="inline-block mt-4 text-xs uppercase tracking-widest text-stone-500 group-hover:text-stone-300 transition-colors">View collection →</span>
+                    </a>
+                </div>
+                <div class="reveal-up delay-100 group">
+                    <a href="#tv-stands" class="block">
+                        <div class="h-52 bg-stone-800 img-hover-zoom mb-6 overflow-hidden">
+                            <img src="assets/24.jpg" alt="Architectural Joinery" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity duration-500" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-serif mb-4">Architectural Joinery</h3>
+                        <p class="text-stone-400 font-light text-sm leading-relaxed">Bespoke media walls, fluted panels, and fixed installations with flawlessly integrated ambient lighting systems.</p>
+                        <span class="inline-block mt-4 text-xs uppercase tracking-widest text-stone-500 group-hover:text-stone-300 transition-colors">View collection →</span>
+                    </a>
+                </div>
+                <div class="reveal-up delay-200 group">
+                    <a href="#wardrobes" class="block">
+                        <div class="h-52 bg-stone-800 img-hover-zoom mb-6 overflow-hidden">
+                            <img src="assets/32.jpg" alt="Storage Architecture" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity duration-500" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-serif mb-4">Storage Architecture</h3>
+                        <p class="text-stone-400 font-light text-sm leading-relaxed">Premium floor-to-ceiling wardrobes and expansive walk-in closets optimized for elegant organization.</p>
+                        <span class="inline-block mt-4 text-xs uppercase tracking-widest text-stone-500 group-hover:text-stone-300 transition-colors">View collection →</span>
+                    </a>
+                </div>
+                <div class="reveal-up delay-300 group">
+                    <a href="#kitchens" class="block">
+                        <div class="h-52 bg-stone-800 img-hover-zoom mb-6 overflow-hidden">
+                            <img src="assets/27.jpg" alt="Culinary Spaces" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity duration-500" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-serif mb-4">Culinary Spaces</h3>
+                        <p class="text-stone-400 font-light text-sm leading-relaxed">Full-scale modular kitchen installations featuring exotic wood finishes, stone countertops, and modern hardware.</p>
+                        <span class="inline-block mt-4 text-xs uppercase tracking-widest text-stone-500 group-hover:text-stone-300 transition-colors">View collection →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (NEW) -->
+    <section id="testimonials" class="py-24 md:py-32 bg-[#FAFAFA]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-[0.3em] text-stone-500 mb-6 font-medium reveal-up">Client Stories</h2>
+                <h3 class="text-3xl md:text-5xl font-serif text-stone-900 leading-tight reveal-up delay-100">What our clients say</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border border-stone-100 reveal-up">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-stone-700 font-light leading-relaxed mb-8 text-lg font-serif italic">"SmartFurniture transformed our living room into something we genuinely couldn't have imagined. The attention to detail is extraordinary — every stitch, every panel, perfect."</p>
+                    <div class="border-t border-stone-100 pt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center flex-shrink-0">
+                            <span class="text-xs font-medium text-stone-600">AM</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-stone-900 text-sm">A. Munyangabo</div>
+                            <div class="text-stone-500 text-xs uppercase tracking-widest mt-0.5">Rwanda Homeowner</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 border border-stone-100 reveal-up delay-100">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-stone-700 font-light leading-relaxed mb-8 text-lg font-serif italic">"We furnished an entire hotel suite with SmartFurniture. Professional from first consultation to final installation — precise, creative, and worth every franc."</p>
+                    <div class="border-t border-stone-100 pt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center flex-shrink-0">
+                            <span class="text-xs font-medium text-stone-600">KH</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-stone-900 text-sm">K. Habimana</div>
+                            <div class="text-stone-500 text-xs uppercase tracking-widest mt-0.5">Hotel Director, Rwanda</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 border border-stone-100 reveal-up delay-200">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                        <i class="fas fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-stone-700 font-light leading-relaxed mb-8 text-lg font-serif italic">"My kitchen is now the heart of our home. The craftsmanship is world-class and the team's communication throughout the build was impeccable."</p>
+                    <div class="border-t border-stone-100 pt-6 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center flex-shrink-0">
+                            <span class="text-xs font-medium text-stone-600">GN</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-stone-900 text-sm">G. Nkurunziza</div>
+                            <div class="text-stone-500 text-xs uppercase tracking-widest mt-0.5">Residential Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal-up delay-300">
+                <a href="https://www.google.com/maps/search/Onyeke+Furniture+Rwanda" target="_blank" class="text-xs uppercase tracking-widest text-stone-500 hover:text-stone-900 transition-colors font-medium">View on Google →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location (Editorial Layout) -->
+    <section id="contact" class="py-24 md:py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Inquiry Form -->
+                <div class="pr-0 lg:pr-12">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-stone-500 mb-6 font-medium reveal-up">Connect</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-stone-900 leading-tight mb-10 reveal-up delay-100">Begin your next project with us.</h3>
+                    
+                    <div class="w-full h-px bg-stone-200 mb-10 reveal-up delay-200"></div>
+
+                    <form id="inquiry-form" class="space-y-6 reveal-up delay-300" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Full Name *</label>
+                                <input type="text" name="name" required placeholder="Your name" class="w-full border-b border-stone-300 bg-transparent py-3 text-stone-900 placeholder-stone-400 font-light focus:border-stone-900 focus:outline-none transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Phone / WhatsApp *</label>
+                                <input type="tel" name="phone" required placeholder="+250 7XX XXX XXX" class="w-full border-b border-stone-300 bg-transparent py-3 text-stone-900 placeholder-stone-400 font-light focus:border-stone-900 focus:outline-none transition-colors text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Project Type</label>
+                            <select name="project_type" class="w-full border-b border-stone-300 bg-transparent py-3 text-stone-900 font-light focus:border-stone-900 focus:outline-none transition-colors text-sm appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select a category...</option>
+                                <option value="sofa">Sofa & Seating</option>
+                                <option value="kitchen">Kitchen Installation</option>
+                                <option value="wardrobe">Wardrobe & Storage</option>
+                                <option value="joinery">Media Wall & Joinery</option>
+                                <option value="dining">Dining Set</option>
+                                <option value="full">Full Interior Project</option>
+                                <option value="other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Tell Us About Your Vision</label>
+                            <textarea name="message" rows="4" placeholder="Describe your space, style preferences, budget range, timeline..." class="w-full border-b border-stone-300 bg-transparent py-3 text-stone-900 placeholder-stone-400 font-light focus:border-stone-900 focus:outline-none transition-colors text-sm resize-none"></textarea>
+                        </div>
+                        <div class="pt-2">
+                            <button type="submit" class="w-full md:w-auto inline-flex items-center justify-center gap-3 bg-stone-900 text-white text-xs uppercase tracking-widest font-medium px-10 py-4 hover:bg-stone-700 transition-colors duration-300">
+                                <span id="form-btn-text">Request a Consultation</span>
+                            </button>
+                        </div>
+                        <div id="form-success" class="hidden text-sm text-stone-700 font-light pt-2 bg-stone-50 px-4 py-3 border-l-2 border-stone-900">
+                            Thank you — we'll be in touch within 24 hours. Or reach us directly on WhatsApp below.
+                        </div>
+                    </form>
+
+                    <div class="mt-10 pt-8 border-t border-stone-200 reveal-up delay-400">
+                        <a href="https://wa.me/250790777842" target="_blank" class="inline-flex items-center justify-center bg-[#25D366] text-white font-medium px-8 py-4 hover:bg-[#1ebe57] transition-colors w-full sm:w-auto">
+                            <i class="fab fa-whatsapp mr-3 text-xl"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Showroom Info + Map -->
+                <div class="reveal-zoom delay-200">
+                    <div class="w-full h-[380px] bg-stone-100 relative grayscale-[20%] hover:grayscale-0 transition-all duration-700 mb-8">
+                        <iframe 
+                            src="https://www.google.com/maps?q=Rwanda&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="space-y-6 text-sm font-light text-stone-700">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-px h-full bg-stone-200 flex-shrink-0 mt-1" style="width:1px; min-height: 36px;"></div>
+                            <div>
+                                <span class="block text-[0.65rem] uppercase tracking-[0.25em] text-stone-400 font-medium mb-1">Showroom Location</span>
+                                Rwanda
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-px h-full bg-stone-200 flex-shrink-0 mt-1" style="width:1px; min-height: 36px;"></div>
+                            <div>
+                                <span class="block text-[0.65rem] uppercase tracking-[0.25em] text-stone-400 font-medium mb-1">Direct Inquiries</span>
+                                +250 790 777 842
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-px h-full bg-stone-200 flex-shrink-0 mt-1" style="width:1px; min-height: 36px;"></div>
+                            <div>
+                                <span class="block text-[0.65rem] uppercase tracking-[0.25em] text-stone-400 font-medium mb-1">Opening Hours</span>
+                                Mon – Sat: 07:30 AM – 07:00 PM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="bg-[#1C1917] pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16">
+                <div class="text-center md:text-left mb-8 md:mb-0">
+                    <h2 class="text-white text-3xl font-serif font-semibold tracking-widest mb-2">SMARTFURNITURE</h2>
+                    <p class="text-stone-400 font-light text-sm uppercase tracking-[0.2em]">Furniture</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://wa.me/250790777842" target="_blank" class="text-stone-400 hover:text-[#25D366] transition-colors text-lg" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs uppercase tracking-widest text-stone-500 font-medium">
+                <p>&copy; 2026 SmartFurniture.</p>
+                <p class="mt-4 md:mt-0">Rwanda</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Discreet WhatsApp Button -->
+    <a href="https://wa.me/250790777842" target="_blank" class="desktop-floating-whatsapp fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-xl hover:bg-[#1ebe57] hover:-translate-y-1 transition-all z-50">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <button type="button" class="admin-floating-btn" onclick="openAdminPanel()">
+        <i class="fas fa-plus"></i>
+        Admin
+    </button>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile shortcuts">
+        <button type="button" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button type="button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-border-all"></i>
+            <span>Shop</span>
+        </button>
+        <button type="button" onclick="focusProductSearch()">
+            <i class="fas fa-search"></i>
+            <span>Search</span>
+        </button>
+        <a href="https://wa.me/250790777842" target="_blank" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chat</span>
+        </a>
+        <button type="button" onclick="openAdminPanel()">
+            <i class="fas fa-plus"></i>
+            <span>Admin</span>
+        </button>
+    </nav>
+
+    <div id="product-modal" class="feature-modal" aria-hidden="true">
+        <div class="bg-white w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="bg-stone-100 min-h-[320px]">
+                    <img id="modal-product-image" src="" alt="" class="w-full h-full min-h-[320px] object-cover">
+                </div>
+                <div class="p-7 md:p-10 flex flex-col">
+                    <div class="flex items-start justify-between gap-6 mb-8">
+                        <div>
+                            <span id="modal-product-category" class="block text-[0.65rem] uppercase tracking-[0.28em] text-stone-500 font-medium mb-3"></span>
+                            <h3 id="modal-product-title" class="text-3xl md:text-4xl font-serif text-stone-900 leading-tight"></h3>
+                        </div>
+                        <button type="button" onclick="closeProductModal()" class="w-10 h-10 border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-colors" aria-label="Close product details">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <p class="text-stone-600 font-light leading-relaxed mb-8">Share this piece with SmartFurniture on WhatsApp for price, availability, customization, and delivery details.</p>
+                    <label class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Message note</label>
+                    <textarea id="modal-product-note" rows="4" placeholder="Color, size, room, budget, delivery location..." class="w-full border border-stone-300 p-4 text-sm text-stone-900 placeholder-stone-400 focus:border-stone-900 focus:outline-none resize-none mb-6"></textarea>
+                    <div class="mt-auto flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="modal-whatsapp-btn" onclick="contactProductWhatsApp()" class="inline-flex items-center justify-center bg-[#25D366] text-white font-medium px-8 py-4 hover:bg-[#1ebe57] transition-colors">
+                            <i class="fab fa-whatsapp mr-3 text-xl"></i> Send Product on WhatsApp
+                        </button>
+                        <button type="button" onclick="closeProductModal()" class="inline-flex items-center justify-center border border-stone-300 text-stone-700 font-medium px-8 py-4 hover:border-stone-900 hover:text-stone-900 transition-colors">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="feature-modal" aria-hidden="true">
+        <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-7 md:p-10">
+            <div class="flex items-start justify-between gap-6 mb-8">
+                <div>
+                    <span class="block text-[0.65rem] uppercase tracking-[0.28em] text-stone-500 font-medium mb-3">Admin</span>
+                    <h3 class="text-3xl font-serif text-stone-900">Add Product</h3>
+                </div>
+                <button type="button" onclick="closeAdminPanel()" class="w-10 h-10 border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-colors" aria-label="Close admin panel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="admin-lock" class="space-y-5">
+                <label class="block">
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Passcode</span>
+                    <input id="admin-passcode" type="password" class="w-full border border-stone-300 p-4 text-sm focus:border-stone-900 focus:outline-none" autocomplete="off">
+                </label>
+                <button type="button" onclick="unlockAdminPanel()" class="w-full bg-stone-900 text-white text-xs uppercase tracking-widest font-medium px-8 py-4 hover:bg-stone-700 transition-colors">Enter</button>
+                <div id="admin-lock-message" class="text-sm text-stone-500"></div>
+            </div>
+            <form id="admin-product-form" class="hidden space-y-5" onsubmit="handleAdminAddProduct(event)">
+                <label class="block">
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Product Name</span>
+                    <input name="name" required class="w-full border border-stone-300 p-4 text-sm focus:border-stone-900 focus:outline-none">
+                </label>
+                <label class="block">
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Category</span>
+                    <select name="category" required class="w-full border border-stone-300 p-4 text-sm focus:border-stone-900 focus:outline-none">
+                        <option value="sofas">Sofas & Seating</option>
+                        <option value="media">Media & Joinery</option>
+                        <option value="wardrobes">Wardrobes</option>
+                        <option value="dining">Dining</option>
+                        <option value="kitchens">Kitchens</option>
+                    </select>
+                </label>
+                <label class="block">
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Product Image</span>
+                    <input name="image" type="file" accept="image/*" required class="w-full border border-stone-300 p-4 text-sm focus:border-stone-900 focus:outline-none">
+                </label>
+                <label class="block">
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2">Short Note</span>
+                    <textarea name="note" rows="3" class="w-full border border-stone-300 p-4 text-sm focus:border-stone-900 focus:outline-none resize-none"></textarea>
+                </label>
+                <button type="submit" class="w-full bg-stone-900 text-white text-xs uppercase tracking-widest font-medium px-8 py-4 hover:bg-stone-700 transition-colors">Add Product</button>
+                <div id="admin-status" class="text-sm text-stone-500"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Intersection Observer Script for Scroll Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-zoom');
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- Active nav link on scroll ---
+            const sections = document.querySelectorAll('section[id], header[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-stone-900', 'border-b', 'border-stone-900');
+                            if (link.getAttribute('href') === '#' + entry.target.id) {
+                                link.classList.add('text-stone-900', 'border-b', 'border-stone-900');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+            sections.forEach(s => navObserver.observe(s));
+            hydrateProductExperience();
+        });
+
+        // --- Mobile Menu ---
+        function openMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.remove('translate-x-full');
+            menu.classList.add('translate-x-0');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.add('translate-x-full');
+            menu.classList.remove('translate-x-0');
+            document.body.style.overflow = '';
+        }
+
+        // --- Collection Filtering ---
+        function filterCollection(category, btn) {
+            activeCollectionCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active-filter', 'bg-stone-900', 'text-white', 'border-stone-900');
+                b.classList.add('border-stone-300', 'text-stone-600');
+            });
+            btn.classList.add('active-filter', 'bg-stone-900', 'text-white', 'border-stone-900');
+            btn.classList.remove('border-stone-300', 'text-stone-600');
+            applyProductFilters();
+            if (category !== 'all') {
+                const target = document.getElementById(category === 'media' ? 'tv-stands' : category);
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            }
+        }
+
+        // --- Inquiry Form ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+            const name = data.get('name');
+            const phone = data.get('phone');
+            const type = data.get('project_type') || 'General inquiry';
+            const message = data.get('message') || '';
+            const waText = encodeURIComponent(
+                `Hello SmartFurniture,\n\nMy name is ${name}.\nPhone: ${phone}\nProject type: ${type}\n\n${message}`
+            );
+            document.getElementById('form-success').classList.remove('hidden');
+            document.getElementById('form-btn-text').textContent = 'Sent ✓';
+            form.querySelector('button[type=submit]').disabled = true;
+            setTimeout(() => {
+                window.open(`https://wa.me/250790777842?text=${waText}`, '_blank');
+            }, 800);
+        }
+
+        const SMARTFURNITURE_WHATSAPP = '250790777842';
+        const ADMIN_PASSCODE = '2026';
+        const CUSTOM_PRODUCTS_KEY = 'smartfurniture_custom_products_v1';
+        let productRegistry = [];
+        let activeProductId = null;
+        let activeCollectionCategory = 'all';
+        let activeSearchTerm = '';
+
+        const categoryLabels = {
+            sofas: 'Sofas & Seating',
+            media: 'Media & Joinery',
+            wardrobes: 'Wardrobes',
+            dining: 'Dining',
+            kitchens: 'Kitchens'
+        };
+
+        function hydrateProductExperience() {
+            renderStoredProducts();
+            registerProductCards();
+            applyProductFilters();
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    closeProductModal();
+                    closeAdminPanel();
+                }
+            });
+            document.querySelectorAll('.feature-modal').forEach(modal => {
+                modal.addEventListener('click', event => {
+                    if (event.target === modal) {
+                        closeProductModal();
+                        closeAdminPanel();
+                    }
+                });
+            });
+        }
+
+        function registerProductCards() {
+            productRegistry = [];
+            document.querySelectorAll('#collection .collection-group .img-hover-zoom').forEach((card, index) => {
+                const group = card.closest('.collection-group');
+                const img = card.querySelector('img');
+                if (!group || !img) return;
+                const category = group.dataset.category || 'collection';
+                const title = card.dataset.productName || card.querySelector('h4')?.textContent?.trim() || img.alt || 'Custom Furniture Piece';
+                const subtitle = card.dataset.productNote || card.querySelector('span')?.textContent?.trim() || categoryLabels[category] || 'Collection';
+                const id = card.dataset.productId || `product-${category}-${index}`;
+                const product = {
+                    id,
+                    title,
+                    subtitle,
+                    category,
+                    categoryLabel: categoryLabels[category] || 'Collection',
+                    image: img.getAttribute('src'),
+                    imageUrl: new URL(img.getAttribute('src'), window.location.href).href,
+                    searchText: `${title} ${subtitle} ${categoryLabels[category] || ''} ${img.alt || ''}`.toLowerCase()
+                };
+                card.dataset.productId = id;
+                card.dataset.searchText = product.searchText;
+                card.classList.add('product-card');
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `View ${title}`);
+                if (!card.dataset.productEnhanced) {
+                    card.addEventListener('click', () => openProductModal(id));
+                    card.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            openProductModal(id);
+                        }
+                    });
+                    addProductQuickActions(card, id);
+                    card.dataset.productEnhanced = 'true';
+                }
+                productRegistry.push(product);
+            });
+        }
+
+        function addProductQuickActions(card, id) {
+            if (card.querySelector('.product-quick-actions')) return;
+            const actions = document.createElement('div');
+            actions.className = 'product-quick-actions absolute top-4 right-4 flex flex-col gap-2 z-10';
+            actions.innerHTML = `
+                <button type="button" class="product-action-btn" onclick="event.stopPropagation();openProductModal('${id}')"><i class="fas fa-eye"></i> View</button>
+                <button type="button" class="product-action-btn" onclick="event.stopPropagation();contactProductWhatsApp('${id}')"><i class="fab fa-whatsapp"></i> Send</button>
+            `;
+            card.appendChild(actions);
+        }
+
+        function findProduct(id) {
+            return productRegistry.find(product => String(product.id) === String(id));
+        }
+
+        function openProductModal(id) {
+            const product = findProduct(id);
+            if (!product) return;
+            activeProductId = id;
+            document.getElementById('modal-product-image').src = product.image;
+            document.getElementById('modal-product-image').alt = product.title;
+            document.getElementById('modal-product-category').textContent = product.categoryLabel;
+            document.getElementById('modal-product-title').textContent = product.title;
+            document.getElementById('modal-product-note').value = '';
+            openFeatureModal('product-modal');
+        }
+
+        function closeProductModal() {
+            closeFeatureModal('product-modal');
+        }
+
+        function contactProductWhatsApp(id) {
+            const product = findProduct(id || activeProductId);
+            if (!product) return;
+            const note = document.getElementById('modal-product-note')?.value?.trim();
+            const lines = [
+                'Hello SmartFurniture, I am interested in this product.',
+                `Product: ${product.title}`,
+                `Category: ${product.categoryLabel}`,
+                `Product image: ${product.imageUrl}`,
+                note ? `Client note: ${note}` : ''
+            ].filter(Boolean);
+            window.open(`https://wa.me/${SMARTFURNITURE_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+        }
+
+        function handleProductSearch(value) {
+            activeSearchTerm = String(value || '').trim().toLowerCase();
+            applyProductFilters();
+        }
+
+        function focusProductSearch() {
+            document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => document.getElementById('product-search')?.focus(), 450);
+        }
+
+        function applyProductFilters() {
+            let visibleCount = 0;
+            document.querySelectorAll('#collection .collection-group').forEach(group => {
+                const categoryMatches = activeCollectionCategory === 'all' || group.dataset.category === activeCollectionCategory;
+                let groupVisibleCount = 0;
+                group.querySelectorAll('.product-card').forEach(card => {
+                    const searchMatches = !activeSearchTerm || (card.dataset.searchText || '').includes(activeSearchTerm);
+                    const visible = categoryMatches && searchMatches;
+                    card.style.display = visible ? '' : 'none';
+                    if (visible) {
+                        groupVisibleCount++;
+                        visibleCount++;
+                    }
+                });
+                group.style.display = categoryMatches && groupVisibleCount > 0 ? '' : 'none';
+            });
+            const count = document.getElementById('product-result-count');
+            if (count) {
+                count.textContent = visibleCount === 1 ? '1 product shown' : `${visibleCount} products shown`;
+            }
+        }
+
+        function openFeatureModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeFeatureModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            if (!document.querySelector('.feature-modal.is-open')) {
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        function openAdminPanel() {
+            openFeatureModal('admin-modal');
+            const unlocked = sessionStorage.getItem('wood_womb_admin_unlocked') === 'true';
+            setAdminUnlocked(unlocked);
+            setTimeout(() => {
+                const focusTarget = unlocked ? document.querySelector('#admin-product-form input[name="name"]') : document.getElementById('admin-passcode');
+                focusTarget?.focus();
+            }, 50);
+        }
+
+        function closeAdminPanel() {
+            closeFeatureModal('admin-modal');
+        }
+
+        function unlockAdminPanel() {
+            const input = document.getElementById('admin-passcode');
+            const message = document.getElementById('admin-lock-message');
+            if ((input?.value || '').trim() === ADMIN_PASSCODE) {
+                sessionStorage.setItem('wood_womb_admin_unlocked', 'true');
+                setAdminUnlocked(true);
+                if (message) message.textContent = '';
+            } else if (message) {
+                message.textContent = 'Incorrect passcode.';
+            }
+        }
+
+        function setAdminUnlocked(unlocked) {
+            document.getElementById('admin-lock')?.classList.toggle('hidden', unlocked);
+            document.getElementById('admin-product-form')?.classList.toggle('hidden', !unlocked);
+        }
+
+        function getStoredProducts() {
+            try {
+                return JSON.parse(localStorage.getItem(CUSTOM_PRODUCTS_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveStoredProducts(products) {
+            localStorage.setItem(CUSTOM_PRODUCTS_KEY, JSON.stringify(products));
+        }
+
+        function renderStoredProducts() {
+            document.querySelectorAll('[data-custom-product="true"]').forEach(card => card.remove());
+            getStoredProducts().forEach(product => appendCustomProductCard(product));
+        }
+
+        function appendCustomProductCard(product) {
+            const group = document.querySelector(`.collection-group[data-category="${product.category}"]`);
+            const grid = group?.querySelector('.grid');
+            if (!grid) return;
+            const card = document.createElement('div');
+            card.className = 'group relative bg-stone-200 h-[450px] img-hover-zoom reveal-zoom is-visible';
+            card.dataset.customProduct = 'true';
+            card.dataset.productId = product.id;
+            card.dataset.productName = product.name;
+            card.dataset.productNote = product.note || 'New arrival';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" loading="lazy">
+                <div class="absolute inset-0 editorial-overlay flex flex-col justify-end p-8">
+                    <span class="text-white/70 uppercase tracking-widest text-xs mb-2">${escapeHtml(product.note || 'New arrival')}</span>
+                    <h4 class="text-white font-serif text-2xl">${escapeHtml(product.name)}</h4>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+
+        function handleAdminAddProduct(event) {
+            event.preventDefault();
+            const form = event.target;
+            const data = new FormData(form);
+            const file = data.get('image');
+            const status = document.getElementById('admin-status');
+            if (!file || !file.size) {
+                if (status) status.textContent = 'Please choose a product image.';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const product = {
+                    id: `custom-${Date.now()}`,
+                    name: String(data.get('name') || '').trim(),
+                    category: String(data.get('category') || 'sofas'),
+                    image: reader.result,
+                    note: String(data.get('note') || '').trim()
+                };
+                const products = getStoredProducts();
+                products.unshift(product);
+                saveStoredProducts(products);
+                renderStoredProducts();
+                registerProductCards();
+                applyProductFilters();
+                form.reset();
+                if (status) status.textContent = 'Product added to this browser.';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[char]));
+        }
+    </script>
+</body>
+</html>
